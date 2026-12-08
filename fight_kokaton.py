@@ -141,6 +141,20 @@ class Bomb:
         screen.blit(self.img, self.rct)
 
 
+class Score:
+    def __init__(self):
+        self.fonto=pg.font.Font(None,50)
+        self.color=(0,0,255)
+        self.score=0
+        self.img=self.fonto.render(f"score:{self.score}",0,self.color)
+        self.sc_rct=self.img.get_rect()
+        self.sc_rct.center=100,HEIGHT-50
+
+    def update(self,screen):
+        self.img=self.fonto.render(f"score:{self.score}",0,self.color)
+        screen.blit(self.img,self.sc_rct)
+
+
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))    
@@ -149,6 +163,7 @@ def main():
     #bomb = Bomb((255, 0, 0), 10)
     bombs=[Bomb((255, 0, 0), 10) for _ in range(NUM_OF_BOMBS)]
     beam = None  # ゲーム初期化時にはビームは存在しない
+    sco=Score()
     clock = pg.time.Clock()
     tmr = 0
     while True:
@@ -175,7 +190,7 @@ def main():
             if beam is not None and bomb is not None and beam.rct.colliderect(bomb.rct):
                 beam=None
                 bombs[i]=None
-
+                sco.score +=1
                 bird.change_img(6,screen)
                 pg.display.update()
 
@@ -187,6 +202,7 @@ def main():
             beam.update(screen)   
         for bomb in bombs:
             bomb.update(screen)
+        sco.update(screen)
         pg.display.update()
         tmr += 1
         clock.tick(50)
